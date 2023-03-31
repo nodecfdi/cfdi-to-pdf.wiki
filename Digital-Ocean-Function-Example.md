@@ -120,7 +120,7 @@ const main = async (args) => {
 
     try {
         const cfdiData = new CfdiData(comprobante, args.urlCode ?? null, args.cadenaOrigen ?? null, args.logo);
-        const builder = new PdfMakerBuilder(new GenericCfdiTranslator());
+        const builder = new PdfMakerBuilder(new GenericCfdiTranslator(), { font: 'Helvetica' });
         const base64 = await builder.buildBase64(cfdiData);
         return {
             body: {
